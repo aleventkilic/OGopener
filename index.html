@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Levent Kilic | 10-Second Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fire: #f97316;
+    --fire2: #ef4444;
+    --ice: #38bdf8;
+    --white: #ffffff;
+    --off: #e2e8f0;
+    --dim: rgba(255,255,255,0.35);
+    --faint: rgba(255,255,255,0.1);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #050810;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+  }
+
+  /* ── NOISE GRAIN ───────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.6;
+  }
+
+  /* ── AMBIENT GLOW ──────────────────────────────────── */
+  .glow-left {
+    position: fixed;
+    top: -20%; left: -10%;
+    width: 60vw; height: 80vh;
+    background: radial-gradient(ellipse, rgba(249,115,22,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .glow-right {
+    position: fixed;
+    bottom: -20%; right: -10%;
+    width: 50vw; height: 70vh;
+    background: radial-gradient(ellipse, rgba(56,189,248,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* ── WRAPPER ───────────────────────────────────────── */
+  .wrapper {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    z-index: 1;
+  }
+
+  /* ── TOP BAR ───────────────────────────────────────── */
+  .top-bar {
+    padding: 28px 56px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    opacity: 0;
+    animation: fadeDown 0.6s 0.1s ease forwards;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tb-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fire);
+    opacity: 0.7;
+  }
+  .tb-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .tb-c {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    display: flex; gap: 6px; align-items: center;
+  }
+  .tb-c .dot { width: 3px; height: 3px; background: var(--fire); border-radius: 50%; }
+
+  /* ── MAIN STAGE ────────────────────────────────────── */
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 56px;
+    gap: 0;
+  }
+
+  /* NAME */
+  .name-block {
+    opacity: 0;
+    animation: slideRight 0.7s 0.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .name {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.88;
+    letter-spacing: 1px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .name .highlight {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--fire);
+    text-stroke: 2px var(--fire);
+  }
+
+  /* TITLE LINE */
+  .title-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(10px, 1.1vw, 14px);
+    letter-spacing: 4px;
+    color: var(--ice);
+    text-transform: uppercase;
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeIn 0.5s 0.6s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--fire), var(--ice), transparent);
+    margin: 24px 0;
+    animation: expandLine 0.8s 0.7s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes expandLine {
+    from { width: 0; }
+    to { width: min(680px, 70vw); }
+  }
+
+  /* NUMBERS ROW */
+  .numbers-row {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    opacity: 0;
+    animation: fadeIn 0.6s 0.9s ease forwards;
+  }
+  .num-block {
+    padding: 0 36px 0 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    margin-right: 36px;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+  .num-block:last-child { border-right: none; margin-right: 0; }
+  .num-block:hover { transform: scale(1.04); }
+
+  .num-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6.5vw, 88px);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .num-val.fire { color: var(--fire); }
+  .num-val.ice { color: var(--ice); }
+  .num-val.green { color: #34d399; }
+  .num-val.amber { color: #fbbf24; }
+
+  .num-label {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(9px, 0.9vw, 11px);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* STATEMENT */
+  .statement {
+    max-width: 760px;
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeIn 0.6s 1.2s ease forwards;
+  }
+  .statement p {
+    font-size: clamp(14px, 1.6vw, 19px);
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.2px;
+  }
+  .statement p strong {
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* TAGS */
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    opacity: 0;
+    animation: fadeIn 0.6s 1.5s ease forwards;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    cursor: default;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .tag.fire {
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--fire);
+  }
+  .tag.ice {
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    color: var(--ice);
+  }
+  .tag.dim {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--dim);
+  }
+  .tag:hover { opacity: 0.7; transform: translateY(-1px); }
+
+  /* CTA */
+  .cta-block {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeIn 0.6s 1.8s ease forwards;
+  }
+  .cta-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    background: var(--fire);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .cta-btn:hover { background: #ea6c0a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+  .cta-secondary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cta-secondary:hover { color: var(--ice); }
+
+  /* ── BOTTOM BAR ────────────────────────────────────── */
+  .bottom-bar {
+    padding: 0 56px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 0.6s 2.0s ease forwards;
+  }
+  .bb-left {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .avail-dot {
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse-green 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+  }
+  .avail-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #22c55e;
+    text-transform: uppercase;
+  }
+  .bb-locs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 1px;
+  }
+
+  .bb-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── VERTICAL RULE ─────────────────────────────────── */
+  .v-rule {
+    position: fixed;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeIn 0.6s 2.2s ease forwards;
+  }
+  .v-rule-line {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+  }
+  .v-rule-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.15);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  /* ── SCAN LINE ─────────────────────────────────────── */
+  .scan-line {
+    position: fixed;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.15), transparent);
+    animation: scanDown 6s linear infinite;
+    pointer-events: none;
+    z-index: 99;
+  }
+  @keyframes scanDown {
+    from { top: 0; opacity: 1; }
+    95% { opacity: 0.3; }
+    to { top: 100vh; opacity: 0; }
+  }
+
+  /* ── CORNER MARKS ──────────────────────────────────── */
+  .corner {
+    position: fixed;
+    width: 20px; height: 20px;
+    opacity: 0.2;
+  }
+  .corner.tl { top: 16px; left: 16px; border-top: 1px solid var(--fire); border-left: 1px solid var(--fire); }
+  .corner.tr { top: 16px; right: 16px; border-top: 1px solid var(--fire); border-right: 1px solid var(--fire); }
+  .corner.bl { bottom: 16px; left: 16px; border-bottom: 1px solid var(--fire); border-left: 1px solid var(--fire); }
+  .corner.br { bottom: 16px; right: 16px; border-bottom: 1px solid var(--fire); border-right: 1px solid var(--fire); }
+
+</style>
+</head>
+<body>
+
+<!-- Ambiance -->
+<div class="glow-left"></div>
+<div class="glow-right"></div>
+<div class="scan-line"></div>
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<!-- Vertical rule -->
+<div class="v-rule">
+  <div class="v-rule-line"></div>
+  <div class="v-rule-text">Oil &amp; Gas · Energy Infrastructure</div>
+  <div class="v-rule-line"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="tb-tag">// Senior Executive · Operations &amp; Project Management</div>
+    <div class="tb-contact">
+      <div class="tb-c"><span class="dot"></span>levent.kilic.contact@gmail.com</div>
+      <div class="tb-c"><span class="dot"></span>701 300 1333</div>
+      <div class="tb-c"><span class="dot"></span>linkedin.com/in/aleventkilic</div>
+    </div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <div class="name-block">
+      <div class="name">Ali Levent<br><span class="highlight">Kilic</span></div>
+      <div class="title-line">Upstream · Midstream · Downstream · Pipeline · Terminals · Digital Transformation</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="numbers-row">
+      <div class="num-block">
+        <div class="num-val fire" id="n1">0</div>
+        <div class="num-label">Years in<br>Oil &amp; Gas</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val ice" id="n2">$0M+</div>
+        <div class="num-label">Portfolio<br>Managed</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val green" id="n3">0K+</div>
+        <div class="num-label">Safe Man-Hours<br>Zero LTI</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val amber" id="n4">−0%</div>
+        <div class="num-label">OPEX<br>Reduced</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val" id="n5">0</div>
+        <div class="num-label">Jurisdictions<br>14 States</div>
+      </div>
+    </div>
+
+    <div class="statement">
+      <p>I deliver <strong>complex oil &amp; gas programs</strong> — pipelines, terminals, brownfield upgrades — <strong>safely, on time, and under budget</strong> in the most demanding regulatory environments. I don't just manage projects. I build <strong>systems that make safety, cost, and schedule predictable</strong> rather than aspirational.</p>
+    </div>
+
+    <div class="tags-row">
+      <span class="tag fire">PHMSA · DOT</span>
+      <span class="tag fire">Pipeline Operations</span>
+      <span class="tag fire">Asset Integrity</span>
+      <span class="tag ice">Power BI · ArcGIS</span>
+      <span class="tag ice">SCADA · HMI</span>
+      <span class="tag ice">Digital Transformation</span>
+      <span class="tag dim">Greenfield · Brownfield</span>
+      <span class="tag dim">24/7 Critical Ops</span>
+      <span class="tag dim">Cross-Functional Leadership</span>
+    </div>
+
+    <div class="cta-block">
+      <a href="mailto:levent.kilic.contact@gmail.com" class="cta-btn">Get in Touch</a>
+      <a href="https://linkedin.com/in/aleventkilic" target="_blank" class="cta-secondary">linkedin.com/in/aleventkilic →</a>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <div class="bb-left">
+      <div class="avail-dot"></div>
+      <div class="avail-text">Available Now</div>
+      <div class="bb-locs">· Virginia / MD / DC · Remote · Rotational US &amp; International · US Citizen</div>
+    </div>
+    <div class="bb-right">Ali Levent Kilic · Oil &amp; Gas · 2026</div>
+  </div>
+
+</div>
+
+<script>
+  function counter(el, target, fmt, delay, dur) {
+    setTimeout(() => {
+      const s = performance.now();
+      (function f(now) {
+        const p = Math.min((now - s) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(target * ease));
+        if (p < 1) requestAnimationFrame(f);
+      })(s);
+    }, delay);
+  }
+
+  counter(document.getElementById('n1'), 20, v => v + '+', 900, 1200);
+  counter(document.getElementById('n2'), 50, v => '$' + v + 'M+', 1000, 1200);
+  counter(document.getElementById('n3'), 900, v => v + 'K+', 1100, 1300);
+  counter(document.getElementById('n4'), 50, v => '−' + v + '%', 1150, 1200);
+  counter(document.getElementById('n5'), 207, v => v, 1200, 1400);
+</script>
+
+</body>
+</html>
