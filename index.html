@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ali Levent Kilic | 10-Second Resume</title>
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://aleventkilic.github.io/OGopener/">
- <meta property="og:title" content="Ali Levent Kilic | 10-Second Resume">
- <meta property="og:description" content="Oil & gas operations and project leadership. 20+ years across pipelines, terminals, and asset integrity. $50M+ portfolios delivered, 900,000+ safe man-hours, zero lost-time incidents.">
- <meta property="og:image" content="https://aleventkilic.github.io/OGopener/assets/og-ogopener.png">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="Ali Levent Kilic | 10-Second Resume">
- <meta name="twitter:description" content="Oil & gas operations and project leadership. 20+ years across pipelines, terminals, and asset integrity.">
- <meta name="twitter:image" content="https://aleventkilic.github.io/OGopener/assets/og-ogopener.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleventkilic.github.io/OGopener/">
+  <meta property="og:title" content="Ali Levent Kilic | 10-Second Resume">
+  <meta property="og:description" content="Oil & gas operations and project leadership. 20+ years across pipelines, terminals, and asset integrity. $50M+ portfolios delivered, 900,000+ safe man-hours, zero lost-time incidents.">
+  <meta property="og:image" content="https://aleventkilic.github.io/OGopener/assets/og-ogopener.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ali Levent Kilic | 10-Second Resume">
+  <meta name="twitter:description" content="Oil & gas operations and project leadership. 20+ years across pipelines, terminals, and asset integrity.">
+  <meta name="twitter:image" content="https://aleventkilic.github.io/OGopener/assets/og-ogopener.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -136,6 +136,70 @@
     color: transparent;
     -webkit-text-stroke: 2px var(--fire);
     text-stroke: 2px var(--fire);
+  }
+
+  /* NAME ROW + QUICK NAV VALVES */
+  .name-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    gap: 24px;
+  }
+  .nav-valves {
+    display: flex;
+    gap: 18px;
+    padding-top: 10px;
+    flex-shrink: 0;
+    opacity: 0;
+    animation: fadeIn 0.6s 0.4s ease forwards;
+  }
+  .valve-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .valve-wheel {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .valve-wheel svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .valve-btn.fire .valve-wheel { border-color: rgba(249,115,22,0.35); }
+  .valve-btn.fire svg { color: var(--fire); }
+  .valve-btn.ice .valve-wheel { border-color: rgba(56,189,248,0.35); }
+  .valve-btn.ice svg { color: var(--ice); }
+  .valve-btn.amber .valve-wheel { border-color: rgba(251,191,36,0.35); }
+  .valve-btn.amber svg { color: #fbbf24; }
+  .valve-btn.fire:hover .valve-wheel { background: rgba(249,115,22,0.1); box-shadow: 0 0 16px rgba(249,115,22,0.4); transform: scale(1.08); }
+  .valve-btn.ice:hover .valve-wheel { background: rgba(56,189,248,0.1); box-shadow: 0 0 16px rgba(56,189,248,0.4); transform: scale(1.08); }
+  .valve-btn.amber:hover .valve-wheel { background: rgba(251,191,36,0.1); box-shadow: 0 0 16px rgba(251,191,36,0.4); transform: scale(1.08); }
+  .valve-btn:hover svg { transform: rotate(50deg); }
+  .valve-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    transition: color 0.2s;
+  }
+  .valve-btn:hover .valve-label { color: rgba(255,255,255,0.85); }
+  @media (max-width: 900px) {
+    .name-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .nav-valves { padding-top: 0; }
   }
 
   /* TITLE LINE */
@@ -434,9 +498,26 @@
   <!-- STAGE -->
   <div class="stage">
 
-    <div class="name-block">
-      <div class="name">Ali Levent<br><span class="highlight">Kilic</span></div>
-      <div class="title-line">Upstream · Midstream · Downstream · Pipeline · Terminals · Digital Transformation · Process Optimization</div>
+    <div class="name-row">
+      <div class="name-block">
+        <div class="name">Ali Levent<br><span class="highlight">Kilic</span></div>
+        <div class="title-line">Upstream · Midstream · Downstream · Pipeline · Terminals · Digital Transformation · Process Optimization</div>
+      </div>
+
+      <div class="nav-valves">
+        <a href="/Oilandgasimpact.html" class="valve-btn fire" title="Leadership Dashboard" target="_blank" rel="noopener">
+          <span class="valve-wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="2.75"/><line x1="12" y1="2.5" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="21.5" y2="12"/></svg></span>
+          <span class="valve-label">Impact</span>
+        </a>
+        <a href="/oilandgashybrid.html" class="valve-btn ice" title="Visual Profile" target="_blank" rel="noopener">
+          <span class="valve-wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="2.75"/><line x1="12" y1="2.5" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="21.5" y2="12"/></svg></span>
+          <span class="valve-label">Hybrid</span>
+        </a>
+        <a href="/oilandgaspipeline.html" class="valve-btn amber" title="Pipeline Profile" target="_blank" rel="noopener">
+          <span class="valve-wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="2.75"/><line x1="12" y1="2.5" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="21.5" y2="12"/></svg></span>
+          <span class="valve-label">Pipeline</span>
+        </a>
+      </div>
     </div>
 
     <div class="divider"></div>
